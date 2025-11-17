@@ -1,0 +1,77 @@
+services:
+  db:
+    image: mysql:8.0
+    platform: linux/amd64                     # Prevents Windows MySQL image issues
+    container_name: travelmanagement-db
+    environment:
+      MYSQL_ROOT_PASSWORD: PaMi@36621
+      MYSQL_DATABASE: travelmanagement
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -pPaMi@36621"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: travelmanagement-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8081
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/travelmanagement?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: PaMi@36621
+    ports:
+      - "8081:8081"
+    restart: unless-stopped
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
